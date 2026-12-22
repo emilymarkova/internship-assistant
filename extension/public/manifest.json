@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Dossier: internship application assistant",
+  "short_name": "Dossier",
+  "version": "0.1.0",
+  "description": "Prefills internship applications from your own profile and highlights every field for review. Never submits.",
+  "minimum_chrome_version": "120",
+  "icons": { "16": "icon-16.png", "48": "icon-48.png", "128": "icon-128.png" },
+  "action": { "default_title": "Open Dossier on this page" },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "side_panel": { "default_path": "panel.html" },
+  "permissions": ["activeTab", "scripting", "sidePanel", "storage", "unlimitedStorage"],
+  "host_permissions": [
+    "https://*.greenhouse.io/*",
+    "https://*.myworkdayjobs.com/*",
+    "https://*.myworkdaysite.com/*",
+    "https://api.anthropic.com/*",
+    "https://api.openai.com/*"
+  ],
+  "optional_host_permissions": ["https://*/*", "http://localhost/*"]
+}

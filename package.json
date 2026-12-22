@@ -1,0 +1,17 @@
+{
+  "name": "internship-assistant",
+  "private": true,
+  "type": "module",
+  "workspaces": ["shared", "dashboard", "extension"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "npm run dev -w dashboard",
+    "build": "npm run build -w dashboard && npm run build -w extension",
+    "build:dashboard": "npm run build -w dashboard",
+    "build:extension": "npm run build -w extension",
+    "watch:extension": "npm run watch -w extension",
+    "typecheck": "npm run typecheck --workspaces",
+    "test": "npm run test -w shared",
+    "test:e2e": "npm run build -w extension && VITE_BASE_PATH=/internship-assistant npm run build -w dashboard && node e2e/run.mjs"
+  }
+}

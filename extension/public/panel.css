@@ -1,0 +1,43 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f6f7f9, #14171c); --card: light-dark(#fff, #1c2027); --ink: light-dark(#171b22, #e8ebf0); --mute: light-dark(#5a6372, #9da7b6);
+  --line: light-dark(#dce0e7, #2f3540); --accent: light-dark(#24478f, #8fb0f5); --on-accent: light-dark(#fff, #10151f);
+  --exact: light-dark(#1a7f4b, #5cc78f); --ai-draft: light-dark(#a15c00, #e6a748); --needs-input: light-dark(#c0362c, #f08a80);
+  font: 13px/1.45 system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-size: 13px; /* Chrome sets 75% on extension pages */ background: var(--bg); color: var(--ink); }
+header { position: sticky; top: 0; z-index: 2; display: flex; gap: 8px; align-items: center; padding: 10px 14px; background: var(--card); border-bottom: 1px solid var(--line); }
+header .link { margin-left: auto; }
+.ats { color: var(--mute); }
+main { padding: 12px 14px 40px; display: grid; gap: 14px; }
+h1 { font-size: 16px; line-height: 1.3; margin: 0; text-wrap: balance; } h2 { font-size: 14px; margin: 0; } p { margin: 0; }
+small, .reason { color: var(--mute); font-size: 12px; overflow-wrap: anywhere; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--mute); } button:disabled { opacity: .5; cursor: default; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+button.link { border: 0; padding: 0; background: none; color: var(--accent); text-align: left; }
+button.link:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+input:not([type=checkbox], [type=file]), select, textarea { width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
+textarea { resize: vertical; }
+label { display: grid; gap: 3px; color: var(--mute); font-size: 12px; } label > :is(input, select, textarea) { color: var(--ink); font-size: 13px; }
+.check { display: flex; gap: 6px; align-items: baseline; color: var(--ink); }
+.row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.note { padding: 10px 12px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; display: grid; gap: 8px; } p.note { display: block; } .error { border-color: var(--needs-input); }
+.job, .bar { display: grid; gap: 8px; } .job > p { color: var(--mute); } details[open] { display: grid; } details label { margin-top: 6px; } summary { cursor: pointer; }
+.bar { border-top: 1px solid var(--line); padding-top: 14px; } .step { font-weight: 600; }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.filters button { border-color: currentColor; } .filters button[aria-pressed=true] { box-shadow: inset 0 0 0 1px currentColor; }
+[data-s=exact] { --s: var(--exact); } [data-s=ai-draft] { --s: var(--ai-draft); } [data-s=needs-input] { --s: var(--needs-input); }
+.filters button { color: var(--s); }
+.fields { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.fields > li { display: grid; gap: 6px; padding: 10px 12px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+.head { display: flex; gap: 8px; justify-content: space-between; align-items: start; }
+button.label { color: var(--ink); font-weight: 600; min-width: 0; overflow-wrap: anywhere; } .label span { color: var(--mute); }
+.badge { flex: none; font-size: 11px; font-weight: 600; color: var(--s); border: 1px solid; border-radius: 10px; padding: 0 7px; background: color-mix(in srgb, var(--s) 10%, transparent); }
+.picker { display: grid; gap: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 4px; max-height: 180px; overflow: auto; } legend { font-size: 12px; color: var(--mute); padding: 0; }
+.settings section { display: grid; gap: 10px; } .settings section + section { border-top: 1px solid var(--line); padding-top: 14px; } .settings form { display: grid; gap: 8px; justify-items: start; } .settings form label { width: 100%; }
+.tracked { color: var(--mute); font-size: 12px; }

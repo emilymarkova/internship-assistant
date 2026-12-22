@@ -1,0 +1,18 @@
+<!doctype html><title>Platform Intern at Initech</title>
+<main><h1>Platform Intern</h1><div class="job-description"><p>Work on internal developer tools.</p><ul><li>Kotlin</li><li>PostgreSQL</li></ul></div>
+<form onsubmit="window.submits=(window.submits||0)+1;return false">
+  <label>Full name <input name="n"></label>
+  <input placeholder="Email address" name="e">
+  <input aria-label="Phone number" name="p">
+  <div><span>City</span><input name="c"></div>
+  <p>State</p><select name="s"><option value="">Select</option><option>MI</option><option>MN</option></select>
+  <input name="website_hp" aria-label="Website" style="position:absolute;left:-9999px">
+  <fieldset><legend>Will you require visa sponsorship to work in the US?</legend><label><input type="radio" name="v" value="1"> Yes</label><label><input type="radio" name="v" value="0"> No</label></fieldset>
+  <fieldset><legend>Teams you like</legend><label><input type="checkbox" name="t" value="a"> Infra</label><label><input type="checkbox" name="t" value="b"> Apps</label></fieldset>
+  <label><input type="checkbox" name="ok"> I certify this is accurate</label>
+  <label for="g">GitHub</label><input id="g" value="https://github.com/typed-by-hand">
+  <x-field></x-field>
+  <div id="lbl">Tell us about something you built</div><div contenteditable="true" aria-labelledby="lbl" id="ce" style="min-height:3em;border:1px solid"></div>
+  <button>Apply now</button>
+</form></main>
+<script>customElements.define('x-field',class extends HTMLElement{connectedCallback(){this.attachShadow({mode:'open'}).innerHTML='<label for="i">LinkedIn</label><input id="i">'}})</script>
