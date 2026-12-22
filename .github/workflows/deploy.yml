@@ -1,8 +1,8 @@
 name: Deploy dashboard to GitHub Pages
 
+# Manual only: this repository is private and the dashboard runs locally.
+# To publish on every push again, add:  push: { branches: [main] }
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:

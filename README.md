@@ -25,6 +25,8 @@ Open the printed address and choose **Load sample data**, or start with Profile.
 
 ## Deploy the dashboard to GitHub Pages
 
+> **Publishing is off by default.** The deploy workflow runs only when you start it from the Actions tab, so pushing never puts the site online. The steps below are for making it public.
+
 1. Create an empty GitHub repository, for example `internship-assistant`. On GitHub Free, Pages needs a public repository. The site contains code only: your data stays in your browser or your Firebase project.
 2. Push this folder to `main`:
 
@@ -41,8 +43,8 @@ Open the printed address and choose **Load sample data**, or start with Profile.
    ```
 
 3. In the repository, open **Settings > Pages** and set **Source** to **GitHub Actions**.
-4. Open **Actions**, choose **Deploy dashboard to GitHub Pages**, then **Run workflow**. (The run from step 2 fails if Pages was not enabled yet. That is expected.)
-5. Your site is at `https://YOUR_USERNAME.github.io/internship-assistant/`. Every later push to `main` redeploys it.
+4. Open **Actions**, choose **Deploy dashboard to GitHub Pages**, then **Run workflow**. 
+5. Your site is at `https://YOUR_USERNAME.github.io/internship-assistant/`. Run the workflow again to update it, or add a `push` trigger in `.github/workflows/deploy.yml` to redeploy on every push.
 
 The workflow reads the base path from your Pages settings, so renaming the repository or using a custom domain needs no code change. To build by hand:
 
